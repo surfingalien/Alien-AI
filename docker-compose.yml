@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  surfing-alien:
+    build: .
+    container_name: surfing-alien
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    environment:
+      - NODE_ENV=production
